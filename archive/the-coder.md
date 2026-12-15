@@ -1,7 +1,11 @@
 ---
 layout: page
-permalink: /the-coder/
+permalink: /archive/the-coder/
+redirect_from:
+  - /the-coder/
 ---
+
+> **Archived (2024).** This page describes a module of the original eurAIka plan and is kept for reference. See the [archive](/archive/) for context, or [eurAIkaLab](/eurAIkaLab/) for the current project.
 
 
 

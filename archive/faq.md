@@ -1,7 +1,11 @@
 ---
 layout: page
-permalink: /faq/
+permalink: /archive/faq/
+redirect_from:
+  - /faq/
 ---
+
+> **Archived (2024).** These answers describe the original eurAIka plan, which was not released. See the [archive](/archive/) for context, or [eurAIkaLab](/eurAIkaLab/) for the current project.
 
 
 

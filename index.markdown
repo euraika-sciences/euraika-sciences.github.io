@@ -12,13 +12,11 @@ title: eurAIka
 
 **eurAIka** understands you may need to leverage domain-specific tools or languages for different problems. It acts as an intelligent interface, rapidly identifying and integrating the required frameworks. Whether computational fluid dynamics with SU2, symbolic capabilities through Mathematica, or your preferred language like Julia, **eurAIka** knows how to abstract away the syntax details. It maintains a knowledge base of commands and capabilities to help you use the optimal tool for each task. With **eurAIka**, you can focus on the problem space rather than learning new software skills each time.
 
-### Key Modules
+### New: eurAIkaLab
 
-**The Whiteboard** - Visually map concepts, collaborate with remote teams in real-time, and manage project flow.
+[**eurAIkaLab**](/eurAIkaLab/) is a hands-on scientific workbench built around the Antigravity IDE, with Julia, Python, R, Lean and the Wolfram Engine as optional parts. [Read more →](/eurAIkaLab/)
 
-**The Librarian** - Discover relevant papers, generate summaries, suggest experiments, and co-author publications.
-
-**The Coder** - Translate concepts to code and visualizations for data analysis and modeling.
+The original 2024 eurAIka pages and posts are in the [archive](/archive/).
 
 
 

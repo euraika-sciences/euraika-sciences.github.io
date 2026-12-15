@@ -35,16 +35,12 @@ permalink: /index/
 
 # Sidebar entries
 menu:
-  - title: The Whiteboard
-    url:   /the-whiteboard/
-  - title: The Librarian
-    url:   /the-librarian/    
-  - title: The Coder
-    url:   /the-coder/
+  - title: eurAIkaLab
+    url:   /eurAIkaLab/
   - title: About
     url:   /about/
-  - title: FAQ
-    url:   /faq/
+  - title: Archive
+    url:   /archive/
     
 # Build settings
 #theme: minima
@@ -53,6 +49,7 @@ remote_theme: hydecorp/hydejack
 
 plugins:
   - jekyll-feed
+  - jekyll-redirect-from
 
 # Exclude from processing.
 # The following items will not be processed, by default.

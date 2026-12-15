@@ -1,7 +1,11 @@
 ---
 layout: page
-permalink: /the-whiteboard/
+permalink: /archive/the-whiteboard/
+redirect_from:
+  - /the-whiteboard/
 ---
+
+> **Archived (2024).** This page describes a module of the original eurAIka plan and is kept for reference. See the [archive](/archive/) for context, or [eurAIkaLab](/eurAIkaLab/) for the current project.
 
 
 
