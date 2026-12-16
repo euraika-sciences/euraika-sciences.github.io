@@ -17,7 +17,7 @@ These pages and posts record the first version of **eurAIka** (2023–2024): a p
 
 ## Posts
 
-{% for post in site.posts %}{% if post.date.year == 2024 %}
+{% for post in site.posts %}{% assign y = post.date | date: "%Y" %}{% if y == "2024" %}
 - {{ post.date | date: "%-d %b %Y" }}: [{{ post.title }}]({{ post.url | relative_url }}){% endif %}{% endfor %}
 
 © eurAIka sciences 2024
