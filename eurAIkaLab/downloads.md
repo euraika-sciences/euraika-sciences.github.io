@@ -1,10 +1,8 @@
 ---
 layout: page
-title: eurAIkaLab downloads
+title: Downloads
 permalink: /eurAIkaLab/downloads/
 ---
-
-# Downloads
 
 [← eurAIkaLab](/eurAIkaLab/)
 

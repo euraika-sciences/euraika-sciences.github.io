@@ -4,8 +4,6 @@ title: Skills
 permalink: /eurAIkaLab/skills/
 ---
 
-# Skills
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 Install a skill by copying its folder into `~/.gemini/config/skills/` and restarting Antigravity ([details](/eurAIkaLab/getting-started/#add-skills)). Run it by typing its name in the agent chat. Each skill does one job and says what it will and won't do; none of them installs anything.
@@ -30,9 +28,11 @@ Writes paste-ready plotting code, in the language of the file you have open (Pyt
 /plot v,t                     (v against t, as a line)
 /plot y3,x3 -scatter          (a scatter plot)
 /plot v_wild+v_cold,t -dash   (two series, with dashes as well as colours)
+/plot y3,x3 -scatter -gl      (Julia: in an interactive GLMakie window)
+/plot Z,x,y -surface -gl      (Julia: a 3D surface you can rotate)
 ```
 
-The style lives in one file, `style/wp_style.yaml`. Change it there and regenerate the language files with the included script to make the style your own. A save helper checks each figure (axis labels, palette, alt text) before writing it. Tested with matplotlib, ggplot2 and CairoMakie; the Wolfram version is not yet tested.
+The style lives in one file, `style/wp_style.yaml`. Change it there and regenerate the language files with the included script to make the style your own. A save helper checks each figure (axis labels, palette, alt text) before writing it. Saved files always come from the same renderer, so a figure looks the same whether you viewed it in the plot pane or an interactive window. Tested with matplotlib, ggplot2, CairoMakie and GLMakie; the Wolfram version is not yet tested.
 
 ## /to-wolfram
 

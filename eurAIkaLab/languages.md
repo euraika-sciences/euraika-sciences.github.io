@@ -4,8 +4,6 @@ title: Languages
 permalink: /eurAIkaLab/languages/
 ---
 
-# Languages
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 Every language here is optional. Install each one from its own site, which always has the current instructions, then add its extension in Antigravity.
@@ -19,7 +17,7 @@ Fast numerical computing with a syntax close to MATLAB's; a good first choice fo
 - **Julia panel:** the three-circles icon in the left bar opens the **Workspace** (the variables in your REPL), a **Documentation** search, and the **Plot Navigator**, which keeps every plot you have made in the session.
 - **Pluto notebooks:** reactive notebooks that run in the browser. In the REPL: `import Pkg; Pkg.add("Pluto")` once, then `import Pluto; Pluto.run()` each time.
 - **Symbolic math:** [Symbolics.jl](https://docs.sciml.ai/Symbolics/stable/) (`] add Symbolics`).
-- **Plots:** [Makie](https://docs.makie.org/stable/) (`] add CairoMakie` for files, `GLMakie` for interactive windows). The `/plot` skill writes CairoMakie code in the house style.
+- **Plots:** [Makie](https://docs.makie.org/stable/): `] add CairoMakie` for figures in the plot pane and in files, `] add GLMakie` for interactive windows. In a GLMakie window, scroll to zoom, right-drag to pan and Ctrl+click to reset; 3D plots rotate with a left-drag. The `/plot` skill writes Makie code in the house style, with `-gl` for an interactive window.
 - **Example:** [julia-data-analysis](https://github.com/euraika-sciences/eurAIkaLab/tree/main/examples/julia-data-analysis), Anscombe's quartet.
 
 ## Python
@@ -53,6 +51,11 @@ Symbolic mathematics: integrals, simplification, equation solving and special fu
 
 - **Install:** the free [Wolfram Engine](https://www.wolfram.com/engine/) (sign up for a Wolfram ID and activate it once). Mathematica is the paid desktop product built on the same engine. The free Engine allows only a couple of kernels running at once, so close notebooks you are not using.
 - **Extension:** *Wolfbook*, for Wolfram notebooks inside Antigravity.
+
+![A Wolfbook notebook with four cells: a derivative identity returning True, an indefinite integral, a definite integral equal to 2, and a plot of x squared times e to the minus x](/assets/img/eurAIkaLab/wolfbook.jpg)
+
+*A Wolfbook notebook from the symbolic-check example: the same derivative and integrals that SymPy and Symbolics.jl check, plus a plot.*
+
 - **Free alternatives:** SymPy (Python) and Symbolics.jl (Julia) cover much of the same ground; see the [symbolic-check example](https://github.com/euraika-sciences/eurAIkaLab/tree/main/examples/symbolic-check), which checks one result with all three.
 
 ## Lean

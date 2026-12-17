@@ -4,8 +4,6 @@ title: Links between tools
 permalink: /eurAIkaLab/links/
 ---
 
-# Links between tools
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 Both links are optional and need both ends installed. `/check-setup` reports each one as SKIP until they are.

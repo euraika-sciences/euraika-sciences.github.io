@@ -37,6 +37,20 @@ permalink: /index/
 menu:
   - title: eurAIkaLab
     url:   /eurAIkaLab/
+  - title: " Getting started"
+    url:   /eurAIkaLab/getting-started/
+  - title: " Languages"
+    url:   /eurAIkaLab/languages/
+  - title: " Links between tools"
+    url:   /eurAIkaLab/links/
+  - title: " Writing and notes"
+    url:   /eurAIkaLab/writing/
+  - title: " Skills"
+    url:   /eurAIkaLab/skills/
+  - title: " Claude (optional)"
+    url:   /eurAIkaLab/claude/
+  - title: " Downloads"
+    url:   /eurAIkaLab/downloads/
   - title: About
     url:   /about/
   - title: Archive

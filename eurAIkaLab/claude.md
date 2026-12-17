@@ -4,8 +4,6 @@ title: Claude (optional)
 permalink: /eurAIkaLab/claude/
 ---
 
-# Claude (optional)
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 Antigravity's built-in agent is enough to use everything in eurAIkaLab. [Claude](https://claude.ai/) is an optional second assistant, useful alongside it for work that benefits from a longer conversation away from the editor:

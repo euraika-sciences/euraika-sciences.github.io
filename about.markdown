@@ -19,11 +19,11 @@ Jan De Wilde and I started the [Wild Peaches](https://wildpeaches.xyz/) blog in 
 
 The goal of the open-source project **eurAIka** is to help researchers everywhere spend more time making discoveries through AI assisted literature search and coding. We like to think about many different STEM related concepts and this often leads to writing code in special purpose software. With the introduction of large language models we saw the opportunity to quickly assess current literature on topics covered in Wild Peaches, and to overcome the bottleneck of learning new software. **eurAIka** was begun in late 2023 with the goal to helping us with every step of the scientific inquiry process.
 
-**eurAIka** is built on the open-source note taking app [Obsidian](https://obsidian.md/) giving you the ability to fully customize the interface with built-in, community written or your own custom plugins. Our goal with **eurAIka** is to provide scientists everywhere with an easy to use platform with capabilities that only AI tools can contribute. 
+The first version of **eurAIka** (2023–2024) was planned around the note-taking app [Obsidian](https://obsidian.md/); those pages are kept in the [archive](/archive/). The current work is [**eurAIkaLab**](/eurAIkaLab/), a scientific workbench built around the Antigravity IDE and its AI agent, with Julia, Python, R, Lean and the Wolfram Engine as optional parts. The goal is unchanged: to give scientists everywhere an easy-to-use platform with capabilities that only AI tools can contribute.
 
 John Peach
 
-January 2024.
+January 2024, updated December 2026.
 
 
 

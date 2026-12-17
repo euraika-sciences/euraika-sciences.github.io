@@ -4,8 +4,6 @@ title: Getting started
 permalink: /eurAIkaLab/getting-started/
 ---
 
-# Getting started
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 ## 1. Install Antigravity
@@ -14,10 +12,21 @@ Download the Antigravity IDE from [antigravity.google](https://antigravity.googl
 
 ## 2. Find your way around
 
-- **Extensions** (the four-squares icon in the left bar): search for and install language support. Each language page says which extension to install.
-- **Agent chat** (right side): ask questions, or run a skill by typing `/` and its name. To hide or show the chat pane, press **Ctrl+Alt+B** or click its icon in the top bar. Hiding it gives side panels such as Lean's Infoview the full width.
+![The Antigravity window with six labelled areas: left bar, side panel, editor, plot pane, terminal and agent chat](/assets/img/eurAIkaLab/antigravity-window.png)
+
+*Antigravity during a Julia session: the [Anscombe example](https://github.com/euraika-sciences/eurAIkaLab/tree/main/examples/julia-data-analysis) in the editor, its plot beside it, and the `/plot` skill's answer in the agent chat.*
+
+1. **Left bar:** switches the side panel between the file explorer, search, source control, extensions (search for and install language support; each language page says which extension to install) and the panels that extensions add, such as Julia's.
+2. **Side panel:** here the Julia panel, with the variables in the REPL, a documentation search and the plot navigator.
+3. **Editor:** your files, in tabs.
+4. **Plot pane:** plots, notebooks and previews open beside the code.
+5. **Terminal:** shells and REPLs, one tab each.
+6. **Agent chat:** ask questions, or run a skill by typing `/` and its name. To hide or show it, press **Ctrl+Alt+B** or click its icon in the top bar. Hiding it gives side panels such as Lean's Infoview the full width.
+
+Also useful:
+
 - **Command palette** (Ctrl+Shift+P): every command, searchable by name.
-- **Terminal** (Ctrl+`): a shell in your project folder.
+- **Terminal** (Ctrl+`): opens or hides the terminal.
 
 Install only the languages you need; the [Languages](/eurAIkaLab/languages/) page covers each one.
 

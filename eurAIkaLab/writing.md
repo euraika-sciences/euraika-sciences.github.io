@@ -4,8 +4,6 @@ title: Writing and notes
 permalink: /eurAIkaLab/writing/
 ---
 
-# Writing and notes
-
 [← eurAIkaLab](/eurAIkaLab/)
 
 Research is code plus notes, drafts and references. Two ways to keep the writing close to the code:
