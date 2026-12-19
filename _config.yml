@@ -64,6 +64,12 @@ remote_theme: hydecorp/hydejack
 plugins:
   - jekyll-feed
   - jekyll-redirect-from
+  - jekyll-seo-tag
+
+# Math: $$...$$ inline and in blocks, rendered by MathJax in the browser (works on GitHub Pages)
+kramdown:
+  math_engine: mathjax
+  math_engine_opts: {}
 
 # Exclude from processing.
 # The following items will not be processed, by default.
