@@ -22,7 +22,7 @@ I asked Claude to write a program in [Octave](https://octave.org/) to convert a 
 
 [SuperAGI](https://superagi.com/) is an "[open source](https://github.com/TransformerOptimus/SuperAGI) autonomous AI agent framework enabling developers to build, manage & run useful autonomous agents." 
 
-![superagi-architecture](C:\Users\johnx\Documents\GitHub\euraika-sciences.github.io\assets\img\2024-03-05-ai-generates-ai\superagi-architecture.png)
+![superagi-architecture](/assets/img/2024-03-05-ai-generates-ai/superagi-architecture.png)
 
 Other similar projects are [crewAI](https://www.crewai.com/), [AgentGPT](https://agentgpt.reworkd.ai/), [babyAGI](https://github.com/yoheinakajima/babyagi) and others. 
 

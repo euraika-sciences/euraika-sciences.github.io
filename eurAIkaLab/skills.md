@@ -22,15 +22,28 @@ Windows only (PowerShell).
 
 ## /plot
 
-Writes paste-ready plotting code, in the language of the file you have open (Python, Julia, R or Wolfram), in one consistent house style: a cream background, the ET Book typeface and the colour-blind-safe Okabe–Ito palette. It returns code only; you paste it into your REPL, look, and adjust.
+Writes plotting code in the language of the file you have open (Python, Julia, R or Wolfram), in one consistent house style: a cream background, the ET Book typeface and the color-blind-safe Okabe–Ito palette. By default it answers with the code for you to paste into your REPL; in Julia, `-run` sends it straight to the REPL instead (below).
 
 ```
-/plot v,t                     (v against t, as a line)
-/plot y3,x3 -scatter          (a scatter plot)
-/plot v_wild+v_cold,t -dash   (two series, with dashes as well as colours)
-/plot y3,x3 -scatter -gl      (Julia: in an interactive GLMakie window)
+/plot t,v                     (v against t, as a line: x first, then y)
+/plot x3,y3 -scatter          (a scatter plot)
+/plot t,v_wild+v_cold -dash   (two series, with dashes as well as colors)
+/plot x3,y3 -scatter -gl      (Julia: in an interactive GLMakie window)
 /plot Z,x,y -surface -gl      (Julia: a 3D surface you can rotate)
+/plot x3,y3 -scatter -run     (Julia: runs in your REPL, no copy and paste)
+/plot -help                   (every option, with an example of each)
 ```
+
+The agent can't type into your REPL, but it can write a file. With `-run`, it writes the code to `plots/_inbox.jl`, and your REPL runs that file each time it changes. Start the inbox once per session. The easiest way is to paste the function in the skill's `adapters/julia/startup-snippet.jl` into Julia's startup file (`~/.julia/config/startup.jl`), then type this in the REPL, from your project folder:
+
+```julia
+plotlab()            # loads the plot style and starts the inbox for ./plots/_inbox.jl
+wp_inbox_stop()      # turns it off
+```
+
+Without the startup snippet, load the style the way the skill's code does and call `wp_inbox_start("plots/_inbox.jl")` yourself.
+
+While the inbox runs, anything saved to that file runs in your session, so start it only while you are plotting.
 
 The style lives in one file, `style/wp_style.yaml`. Change it there and regenerate the language files with the included script to make the style your own. A save helper checks each figure (axis labels, palette, alt text) before writing it. Saved files always come from the same renderer, so a figure looks the same whether you viewed it in the plot pane or an interactive window. Tested with matplotlib, ggplot2, CairoMakie and GLMakie; the Wolfram version is not yet tested.
 
