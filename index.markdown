@@ -2,7 +2,7 @@
 # Feel free to add content and custom Front Matter to this file.
 # To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 
-layout: default
+layout: page
 title: eurAIka
 ---
 
@@ -22,9 +22,10 @@ The original 2024 eurAIka pages and posts are in the [archive](/archive/).
 
 
 
-![eurAIka-main](/assets/img/site/eurAIka-main.webp)
+![The Antigravity editor during a Julia session, with six numbered areas: left bar, side panel, editor, plot pane, terminal and agent chat.](/assets/img/2026-12-19-euraikalab/antigravity-window.webp)
 
-<p align = "center"><b>The eurAIka interface</b></p>
+The eurAIkaLab workbench in Antigravity: (1) left bar, (2) side panel, (3) editor, (4) plot pane, (5) terminal, (6) agent chat.
+{:.figcaption}
 
 ------
 
@@ -46,5 +47,7 @@ The original 2024 eurAIka pages and posts are in the [archive](/archive/).
 
 
 
+
+All articles and updates are on the [Posts](/posts/) page.
 
 © eurAIka sciences 2024

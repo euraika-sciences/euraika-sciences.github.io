@@ -6,6 +6,11 @@ permalink: /archive/
 
 These pages and posts record the first version of **eurAIka** (2023–2024): a planned research platform built on Obsidian, with three modules (The Whiteboard, The Librarian and The Coder). That platform was not released. They are kept here for reference. The current work is [eurAIkaLab](/eurAIkaLab/).
 
+![The 2024 eurAIka interface](/assets/img/site/eurAIka-main.webp)
+
+The planned 2024 eurAIka interface.
+{:.figcaption}
+
 ## The 2024 modules
 
 - [The Whiteboard](/archive/the-whiteboard/): concept mapping, equations, citations and collaboration
