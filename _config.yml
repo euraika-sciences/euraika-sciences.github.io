@@ -51,6 +51,8 @@ menu:
     url:   /eurAIkaLab/claude/
   - title: " Downloads"
     url:   /eurAIkaLab/downloads/
+  - title: Posts
+    url:   /posts/
   - title: About
     url:   /about/
   - title: Archive
