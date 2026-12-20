@@ -16,6 +16,8 @@ title: eurAIka
 
 [**eurAIkaLab**](/eurAIkaLab/) is a hands-on scientific workbench built around the Antigravity IDE, with Julia, Python, R, Lean and the Wolfram Engine as optional parts. [Read more →](/eurAIkaLab/)
 
+**Article:** [eurAIkaLab: a scientific workbench with agentic skills](/2026-12-19-euraikalab/), the setup and three worked examples: Anscombe's quartet, one result checked by three algebra systems, and a proof in Lean.
+
 The original 2024 eurAIka pages and posts are in the [archive](/archive/).
 
 

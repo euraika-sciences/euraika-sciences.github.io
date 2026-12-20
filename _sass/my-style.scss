@@ -1,0 +1,61 @@
+// Site styles added on top of Hydejack (this file is empty in the theme).
+
+// ---------------------------------------------------------------------------
+// Keep display math and code blocks inside the text column.
+// Hydejack widens them into the right margin on large screens, which pushes
+// centered equations to the right of the text.
+// ---------------------------------------------------------------------------
+.content mjx-container[display="true"],
+.content div.highlight,
+.content div.highlight > pre,
+.content pre {
+  width: auto !important;
+  max-width: calc(100% + 2rem) !important;
+}
+
+.content mjx-container[display="true"] {
+  margin-left: -1rem !important;
+  margin-right: -1rem !important;
+  text-align: center;
+  overflow-y: hidden !important;  // no vertical scrollbar; wide equations still scroll sideways
+}
+
+// ---------------------------------------------------------------------------
+// Sidenotes: <sup class="sn-ref"></sup><span class="sidenote">...</span>
+// Numbered automatically. In the right margin on wide screens (Hydejack's
+// 104rem breakpoint); an indented note under the sentence on narrower ones.
+// ---------------------------------------------------------------------------
+article.page { counter-reset: sidenote; }
+
+.sn-ref { counter-increment: sidenote; }
+.sn-ref::after {
+  content: counter(sidenote);
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.sidenote {
+  display: block;
+  font-size: 0.85em;
+  line-height: 1.45;
+  opacity: 0.85;
+  margin: 0.4rem 0 0.6rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid rgba(128, 128, 128, 0.35);
+}
+.sidenote::before {
+  content: counter(sidenote) ". ";
+  font-weight: bold;
+}
+
+@media screen and (min-width: 104rem) {
+  .sidenote {
+    float: right;
+    clear: right;
+    width: 16rem;
+    margin: 0.2rem -18.5rem 1rem 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}

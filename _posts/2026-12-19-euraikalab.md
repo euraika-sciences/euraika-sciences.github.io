@@ -20,14 +20,14 @@ JuliaLab gave Julia a MATLAB-style ribbon of plotting buttons, but a short instr
 
 ## Introduction
 
-In July I wrote about [JuliaLab](https://www.wildpeaches.xyz/blog/2026-07-25-julialab), an integrated development environment (IDE)[^1] that I built to make Julia feel like MATLAB. Its most MATLAB-like part was the ribbon, the strip of buttons across the top of the window. On the FIGURES tab you picked variables from a list, chose a plot type such as Line, Scatter or Bar, and clicked Plot (Figure 1).
+In July I wrote about [JuliaLab](https://www.wildpeaches.xyz/blog/2026-07-25-julialab), an integrated development environment (IDE)<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**IDE** (integrated development environment): a program that puts a code editor, a command line and other programming tools in one window.</span> that I built to make Julia feel like MATLAB. Its most MATLAB-like part was the ribbon, the strip of buttons across the top of the window. On the FIGURES tab you picked variables from a list, chose a plot type such as Line, Scatter or Bar, and clicked Plot (Figure 1).
 
 ![The JuliaLab FIGURES tab, a ribbon of buttons for choosing plot type, axes and style above a list of variables to plot.](/assets/img/2026-12-19-euraikalab/julialab-figures.webp)
 
 Figure 1. JuliaLab's FIGURES tab: select variables, pick a plot type and style, then click Plot.
 {:.figcaption}
 
-Later I wrote a short instruction file that taught an AI agent[^2] to do the same job from one line of text. Typing `/plot x3,y3 -scatter` returns a few lines of plotting code in a consistent house style, in Julia, Python, R or the Wolfram Language. You paste the code into the command line, look at the plot and change whatever you like. That covered most of what the FIGURES tab did, and each new kind of plot is a line in a text file instead of another button to design.
+Later I wrote a short instruction file that taught an AI agent<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**AI agent**: a program built on a large language model that reads your project, writes code and runs commands when you ask it to in plain language.</span> to do the same job from one line of text. Typing `/plot x3,y3 -scatter` returns a few lines of plotting code in a consistent house style, in Julia, Python, R or the Wolfram Language. You paste the code into the command line, look at the plot and change whatever you like. That covered most of what the FIGURES tab did, and each new kind of plot is a line in a text file instead of another button to design.
 
 In place of a custom IDE with a fixed set of buttons, I put together eurAIkaLab: instructions, small agent skills and examples for Antigravity, Google's AI-assisted editor. You choose the languages you need from Julia, Python, R, Octave, Lean and the Wolfram Engine, install each from its own site, and copy the pieces you want.
 
@@ -35,7 +35,7 @@ JuliaLab is still a reasonable choice if you want an interface that looks like M
 
 ## Agent skills run complex commands
 
-A skill is a folder with a text file called `SKILL.md` that tells the agent how to do one job.[^3] The `/plot` skill reads the command, looks at the file you have open to decide the language and the variable names, and replies with a code block. For `/plot x3,y3 -scatter` in a Julia file, the reply is
+A skill is a folder with a text file called `SKILL.md` that tells the agent how to do one job.<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**Skill**: a folder holding a `SKILL.md` file of instructions, and sometimes scripts, that teaches an AI agent one task. You run it by typing `/` and its name in the agent chat.</span> The `/plot` skill reads the command, looks at the file you have open to decide the language and the variable names, and replies with a code block. For `/plot x3,y3 -scatter` in a Julia file, the reply is
 
 ```julia
 isdefined(Main, :WPPlot) || include("STYLE/adapters/julia/WPPlot.jl"); using .WPPlot, CairoMakie
@@ -67,17 +67,17 @@ Typing `/plot -help` prints the whole command. The first name goes on the horizo
 
 The language comes from the file open in the editor: `.py` or `.ipynb` means Python, `.jl` Julia, `.R`, `.Rmd` or `.qmd` R, and `.wl`, `.wls` or `.nb` the Wolfram Language. Octave's `.m` files aren't covered yet, because the house style has no Octave version.
 
-JuliaLab's ribbon also produced code: clicking Plot typed a short `Plots.plot(...)` block into the Julia REPL[^4] and ran it. The ribbon's options couldn't grow: every figure type needed its own button, and every button worked only in Julia. A skill is text, so a new kind of plot is a new paragraph in `SKILL.md`. The same command writes code for Python with matplotlib, R with ggplot2 and the Wolfram Language, and each language's own plotting library does the drawing.
+JuliaLab's ribbon also produced code: clicking Plot typed a short `Plots.plot(...)` block into the Julia REPL<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**REPL** (read-eval-print loop): an interactive prompt where you type an expression, the language runs it and prints the result, the same role as MATLAB's Command Window.</span> and ran it. The ribbon's options couldn't grow: every figure type needed its own button, and every button worked only in Julia. A skill is text, so a new kind of plot is a new paragraph in `SKILL.md`. The same command writes code for Python with matplotlib, R with ggplot2 and the Wolfram Language, and each language's own plotting library does the drawing.
 
 My first version had a cost the ribbon didn't: `/plot` answered in the chat and you copied the code into the REPL. The agent can't fix that directly, because none of its tools can type into your REPL or trigger an editor command, but it can write a file.
 
 With `-run`, the skill writes its code to `plots/_inbox.jl`, and a small watcher in your REPL runs the file each time it changes, with your variables, just as the ribbon did. A few lines added to Julia's startup file define `plotlab()`, which loads the house style and starts the watcher. The price is one command per session, and anything saved to that file runs in your session, so the inbox stays off unless you're plotting.
 
-The look of every plot comes from one file, `wp_style.yaml`.[^5] It sets a cream background to match the Wild Peaches pages, the ET Book typeface, six preset sizes and the eight-color palette that Okabe and Ito designed to stay distinct for readers with the common forms of color blindness ([Okabe and Ito 2008](https://jfly.uni-koeln.de/color/)). Seven of its colors are used for lines and points; the yellow is kept for filled areas because it is hard to see against cream.
+The look of every plot comes from one file, `wp_style.yaml`.<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**YAML**: a plain-text format for settings, written as `name: value` lines that are easy for people to read and edit.</span> It sets a cream background to match the Wild Peaches pages, the ET Book typeface, six preset sizes and the eight-color palette that Okabe and Ito designed to stay distinct for readers with the common forms of color blindness ([Okabe and Ito 2008](https://jfly.uni-koeln.de/color/)). Seven of its colors are used for lines and points; the yellow is kept for filled areas because it is hard to see against cream.
 
 A script turns that file into a style file for each language, so changing one color changes it everywhere. If you don't like the Wild Peaches look, edit the YAML and regenerate.
 
-The save helper also checks the figure before it writes anything. It refuses a plot with an unlabeled axis, a color outside the palette, a title inside the plot (the caption does that job) or missing alt text. Alongside the image it writes a small record of the script, the data files with a checksum of each,[^6] and the style version, so a figure can be traced back to the code that made it.
+The save helper also checks the figure before it writes anything. It refuses a plot with an unlabeled axis, a color outside the palette, a title inside the plot (the caption does that job) or missing alt text. Alongside the image it writes a small record of the script, the data files with a checksum of each,<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**Checksum**: a short fingerprint computed from a file's contents. If the file changes, the fingerprint changes.</span> and the style version, so a figure can be traced back to the code that made it.
 
 ## The workbench
 
@@ -92,7 +92,7 @@ The agent chat takes up a good part of the screen, which gets in the way when an
 
 ### Picking the parts
 
-Nothing in eurAIkaLab is required except Antigravity, which is free to [download](https://antigravity.google/download/) for Windows, macOS and Linux. Its agent uses Gemini's free tier unless you have a paid subscription. Each language installs from its own site,[^7] and each has an extension you add from Antigravity's extensions panel.
+Nothing in eurAIkaLab is required except Antigravity, which is free to [download](https://antigravity.google/download/) for Windows, macOS and Linux. Its agent uses Gemini's free tier unless you have a paid subscription. Each language installs from its own site,<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**juliaup** and **elan**: version managers that install Julia and Lean and switch between versions without editing system paths.</span> and each has an extension you add from Antigravity's extensions panel.
 
 | Language | Good for | Install | Extension |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Figure 3. R Lab gives Antigravity an RStudio-style layout: script, console, and 
 
 The eurAIkaLab repository holds four skills. `/check-setup` reports what is installed, `/plot` writes the code to generate plots, `/to-wolfram` sends Julia expressions to Wolfram for symbolic work, and `/help` opens the documentation for a function. Installing one means copying its folder into `~/.gemini/config/skills/` and restarting Antigravity.
 
-Rules are different. They are standing instructions the agent reads in every chat, kept in one file, `~/.gemini/GEMINI.md`.[^8] The repository has three, and none is installed for you, because a rule changes how the agent behaves everywhere. The one I'd recommend to anyone asks the agent to check menu paths, settings and function names against documentation before stating them, and to say where it looked.
+Rules are different. They are standing instructions the agent reads in every chat, kept in one file, `~/.gemini/GEMINI.md`.<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**Rule**: a standing instruction to the agent, such as "ask before installing anything", that applies to every conversation rather than to one task.</span> The repository has three, and none is installed for you, because a rule changes how the agent behaves everywhere. The one I'd recommend to anyone asks the agent to check menu paths, settings and function names against documentation before stating them, and to say where it looked.
 
 ### Checking the setup
 
@@ -180,7 +180,7 @@ Figure 5. The surface $$z = e^{-(x^2 + y^2)}$$ in an interactive GLMakie window,
 
 ## Example 2: One result, three algebra systems
 
-A computer algebra system (CAS) works with formulas instead of numbers: it differentiates, integrates and simplifies symbolically.[^9] eurAIkaLab can run three, and the `symbolic-check` example asks all of them the same two questions. Agreement between independent systems is good evidence that a result is right.
+A computer algebra system (CAS) works with formulas instead of numbers: it differentiates, integrates and simplifies symbolically.<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**CAS** (computer algebra system): software that manipulates mathematical expressions exactly, as symbols, rather than evaluating them as floating-point numbers.</span> eurAIkaLab can run three, and the `symbolic-check` example asks all of them the same two questions. Agreement between independent systems is good evidence that a result is right.
 
 The first question is about the logistic function $$\sigma(x) = 1/(1 + e^{-x})$$, the S-shaped curve used in logistic regression and in neural networks. Its derivative is
 
@@ -246,9 +246,9 @@ Figure 7. The proof of Equation (5) in Lean, with Paperproof's tree of hypothese
 
 Everything above was tested on one Windows 11 machine. The languages and Antigravity run on macOS and Linux too, but two of the skills don't: `/check-setup` and `/help` are PowerShell scripts. Porting them should be within the agent's reach, with the Windows version to start from, but nobody has done it yet.
 
-Some parts have only been checked as far as "installed". The Wolfram version of the `/plot` style has never drawn a figure. LeanLink, the package that connects the Wolfram Language to Lean, shows up in `/check-setup` but hasn't been used for anything. For Octave in Jupyter notebooks, Xeus Octave looks like the better kernel,[^10] but [conda-forge](https://anaconda.org/conda-forge/xeus-octave)[^11] only builds it for Linux and macOS, and its Windows alternative, `octave_kernel`, is untested here too.
+Some parts have only been checked as far as "installed". The Wolfram version of the `/plot` style has never drawn a figure. LeanLink, the package that connects the Wolfram Language to Lean, shows up in `/check-setup` but hasn't been used for anything. For Octave in Jupyter notebooks, Xeus Octave looks like the better kernel,<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**Kernel**: the background process that runs the code a notebook or another program sends it.</span> but [conda-forge](https://anaconda.org/conda-forge/xeus-octave)<sup class="sn-ref"></sup><span class="sidenote" markdown="span">**conda-forge**: a community-run collection of ready-built scientific packages for the conda package manager.</span> only builds it for Linux and macOS, and its Windows alternative, `octave_kernel`, is untested here too.
 
-The skills are code that an agent helped write,[^12] and they were wrong in ways nobody noticed until they ran. The Julia plotting code had never been run before this article. A stray `$` in its documentation stopped it loading, its tick labels called a library Makie doesn't have, its 3D axes ignored the house style, and the first inbox ran every plot twice. Each bug was found by running the code, none by reading it.
+The skills are code that an agent helped write,<sup class="sn-ref"></sup><span class="sidenote" markdown="span">The skills, the examples and a first draft of this article were written with help from Claude (Anthropic) and the agent built into Antigravity.</span> and they were wrong in ways nobody noticed until they ran. The Julia plotting code had never been run before this article. A stray `$` in its documentation stopped it loading, its tick labels called a library Makie doesn't have, its 3D axes ignored the house style, and the first inbox ran every plot twice. Each bug was found by running the code, none by reading it.
 
 The free Wolfram Engine allows only a couple of kernels at once, and Wolfbook and MathLink.jl each need one. If a MathLink call hangs, a Wolfbook notebook is probably holding the other kernel. Closing its tab isn't always enough; you may have to stop the kernel.
 
@@ -318,16 +318,3 @@ The skills, optional rules and the three examples (Anscombe's quartet in Julia, 
 ### Image credits
 
 All figures and screenshots are by the author. The title image was generated by the author with Google Gemini.
-
-[^1]: **IDE** (integrated development environment): a program that puts a code editor, a command line and other programming tools in one window.
-[^2]: **AI agent**: a program built on a large language model that reads your project, writes code and runs commands when you ask it to in plain language.
-[^3]: **Skill**: a folder holding a `SKILL.md` file of instructions, and sometimes scripts, that teaches an AI agent one task. You run it by typing `/` and its name in the agent chat.
-[^4]: **REPL** (read-eval-print loop): an interactive prompt where you type an expression, the language runs it and prints the result, the same role as MATLAB's Command Window.
-[^5]: **YAML**: a plain-text format for settings, written as `name: value` lines that are easy for people to read and edit.
-[^6]: **Checksum**: a short fingerprint computed from a file's contents. If the file changes, the fingerprint changes.
-[^7]: **juliaup** and **elan**: version managers that install Julia and Lean and switch between versions without editing system paths.
-[^8]: **Rule**: a standing instruction to the agent, such as "ask before installing anything", that applies to every conversation rather than to one task.
-[^9]: **CAS** (computer algebra system): software that manipulates mathematical expressions exactly, as symbols, rather than evaluating them as floating-point numbers.
-[^10]: **Kernel**: the background process that runs the code a notebook or another program sends it.
-[^11]: **conda-forge**: a community-run collection of ready-built scientific packages for the conda package manager.
-[^12]: The skills, the examples and a first draft of this article were written with help from Claude (Anthropic) and the agent built into Antigravity.
